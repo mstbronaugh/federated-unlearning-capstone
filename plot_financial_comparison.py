@@ -20,6 +20,10 @@ EXPERIMENTS = {
         RESULTS_DIRECTORY
         / "financial_flower_poisoned_krum_metrics.csv"
     ),
+    "Unlearned\n(Retrained)": (
+        RESULTS_DIRECTORY
+        / "financial_flower_unlearned_metrics.csv"
+    ),
 }
 
 
@@ -85,7 +89,7 @@ def main():
     figure, axes = plt.subplots(
         1,
         2,
-        figsize=(16, 6),
+        figsize=(18, 6.5),
     )
 
     bar_width = 0.35
@@ -113,8 +117,9 @@ def main():
     axes[0].set_xticks(
         x_positions,
         experiment_names,
-        rotation=12,
+        rotation=8,
     )
+    axes[0].set_ylim(0, 66)
     axes[0].legend()
     axes[0].grid(
         axis="y",
@@ -158,7 +163,7 @@ def main():
     axes[1].set_xticks(
         x_positions,
         experiment_names,
-        rotation=12,
+        rotation=8,
     )
     axes[1].set_ylim(0, 100)
     axes[1].legend(
@@ -176,11 +181,13 @@ def main():
         recall_bars,
         decimal_places=1,
     )
+
     add_bar_labels(
         axes[1],
         f1_bars,
         decimal_places=1,
     )
+
     add_bar_labels(
         axes[1],
         false_negative_bars,
@@ -188,18 +195,21 @@ def main():
     )
 
     figure.suptitle(
-        "Clean, Poisoned, and Krum Financial Model Comparison",
-        fontsize=14,
+        (
+            "Financial Federated Learning Attack, "
+            "Defense, and Unlearning Comparison"
+        ),
+        fontsize=15,
         fontweight="bold",
     )
 
     figure.tight_layout(
-        rect=[0, 0, 0.88, 0.94]
+        rect=[0, 0, 0.89, 0.94]
     )
 
     chart_path = (
         RESULTS_DIRECTORY
-        / "financial_fraud_comparison.png"
+        / "financial_fraud_unlearning_comparison.png"
     )
 
     figure.savefig(
@@ -210,7 +220,7 @@ def main():
 
     plt.close(figure)
 
-    print(f"Comparison chart saved to: {chart_path}")
+    print(f"Final comparison chart saved to: {chart_path}")
 
 
 if __name__ == "__main__":
